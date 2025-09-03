@@ -1,14 +1,12 @@
 import React from 'react';
 import { FaWeight, FaCheckCircle } from 'react-icons/fa';
 import { MdAssessment } from 'react-icons/md';
+import { Icon } from '../utils/iconUtils';
 
 interface SummaryStatsProps {
   totalWeight: number;
   ownedWeight: number;
 }
-
-const Icon = ({ component, ...props }: { component: any; [key: string]: any }) => 
-  React.createElement(component, props);
 
 export const SummaryStats = ({ totalWeight, ownedWeight }: SummaryStatsProps) => {
   return (
