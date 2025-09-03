@@ -1,46 +1,78 @@
-# Getting Started with Create React App
+# Backpack Optimizer 🎒
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React-based web application that generates personalized packing lists for hiking and outdoor adventures using AI recommendations.
 
-## Available Scripts
+![Backpack Optimizer Demo](./public/bcktrip.gif)
 
-In the project directory, you can run:
+## Overview
 
-### `npm start`
+The Backpack Optimizer helps outdoor enthusiasts pack efficiently by providing AI-generated packing recommendations based on trip type, climate conditions, destination, and weight constraints. Users can track which items they already own and see real-time weight calculations.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+## Features
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+- **Smart Recommendations**: AI-powered packing suggestions based on trip parameters
+- **Weight Tracking**: Real-time calculation of total and owned item weights
+- **Interactive Checklist**: Mark items you already own with visual feedback
+- **Categorized Items**: Items grouped by Essential, Optional, and Luxury categories
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
 
-### `npm test`
+## Tech Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- **Frontend**: React 18 with TypeScript
+- **Styling**: Tailwind CSS
+- **Icons**: React Icons
+- **State Management**: React Hooks
+- **Build Tool**: Create React App
 
-### `npm run build`
+## API Endpoints
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+| Method | Endpoint | Description | Request Body |
+|--------|----------|-------------|--------------|
+| `POST` | `/api/packing-list` | Generate personalized packing list | `{ tripType, climate, weightLimit, destination }` |
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Request Example
+```json
+{
+  "tripType": "Day hike",
+  "climate": "Hot", 
+  "weightLimit": 10,
+  "destination": "Desert (e.g., Joshua Tree, Mojave)"
+}
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Response Example
+```json
+{
+  "essential": [
+    {
+      "item": "Water bottles",
+      "weight": 1.5,
+      "category": "hydration"
+    }
+  ],
+  "optional": [...],
+  "luxury": [...]
+}
+```
 
-### `npm run eject`
+## Getting Started
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/sd6400/f25-not-a-chatbot-gilleon.git
+   cd backpack-optimizer
+   ```
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+3. **Start the development server**
+   ```bash
+   npm start
+   ```
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+4. **Open in browser**
+   Navigate to `http://localhost:3000`
 
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
